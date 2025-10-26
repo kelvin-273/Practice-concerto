@@ -135,10 +135,11 @@ def get_artist_info(artist_name: str, access_token: str) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    # Replace with your Spotify API credentials
-    CLIENT_ID = "bc1fd746a64f478f9eacda35f47d0235"
-    CLIENT_SECRET = "a137a41705a94130be0d8d35ac779637"
-    ARTIST_NAME = "Taylor Swift"  # Example artist name
+    import yaml
+    secrets = yaml.full_load(open("secrets.yml"))
+    CLIENT_ID = secrets["spotify_client_id"]
+    CLIENT_SECRET = secrets["spotify_secret"]
+    ARTIST_NAME = input("Input artist name: ")
     try:
         access_token = get_spotify_access_token(CLIENT_ID, CLIENT_SECRET)
         artist_info = get_artist_info(ARTIST_NAME, access_token)
